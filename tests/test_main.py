@@ -16,11 +16,11 @@ test_engine = create_engine(
     "sqlite:///./test_transcribify.db",
     connect_args={"check_same_thread": False},
 )
-test_session_local = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
+_make_session = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
 
 
 def override_get_db():
-    db = test_session_local()
+    db = _make_session()
     try:
         yield db
     finally:
@@ -64,7 +64,7 @@ def set_job_done(job_id, transcript="hello world", report=None):
             "topics": ["testing"],
             "sentiment": "neutral",
         }
-    db = test_session_local()
+    db = _make_session()
     job = db.query(models.job).filter(models.job.id == job_id).first()
     job.status = "done"
     job.transcript = transcript
