@@ -1,6 +1,6 @@
 # transcribify
 
-a minimal async audio transcription service built with fastapi + sqlite. upload an audio file, get back a full transcript and a structured json report — all within a 30-minute per-user limit.
+a minimal async audio transcription service. upload an audio file, get back a full transcript and a structured json report — all within a 30-minute per-user limit.
 
 ---
 

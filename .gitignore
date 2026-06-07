@@ -1,0 +1,22 @@
+.env
+
+# python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# pytest
+.pytest_cache/
+*.db
+
+# ide
+.vscode/
+.idea/
+
+# data
+data/
